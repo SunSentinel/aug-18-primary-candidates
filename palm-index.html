@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palm Beach County Aug. 18 Primary Ballot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base & Background */
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+            background-color: #f4f6f8; 
+            padding: 20px; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            color: #1a1a1a; 
+            line-height: 1.5;
+        }
+        
+        /* Elevated Search Bar with Icon */
+        .search-container { 
+            position: sticky; 
+            top: 10px; 
+            z-index: 100; 
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            fill: #888;
+            pointer-events: none;
+        }
+        #searchInput { 
+            width: 100%; 
+            padding: 16px 20px 16px 48px; 
+            font-size: 16px; 
+            font-family: inherit;
+            border: 1px solid #e0e0e0; 
+            border-radius: 12px; 
+            box-sizing: border-box; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            outline: none;
+            background-color: #fff;
+        }
+        #searchInput:focus {
+            border-color: #a0a0a0;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        
+        /* Clean Section Headers */
+        .section-title { 
+            font-size: 1.1em; 
+            font-weight: 700;
+            color: #555; 
+            text-transform: uppercase; 
+            letter-spacing: 1.2px; 
+            margin: 40px 0 15px 5px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 8px;
+        }
+        
+        /* Card Layout for Races */
+        .race-container { 
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 25px 30px; 
+            margin-bottom: 20px;
+            border: 1px solid #eaeaea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02), 0 8px 24px rgba(0,0,0,0.04);
+        }
+        .race-title { 
+            font-size: 1.4em; 
+            margin: 0 0 15px 0; 
+            font-weight: 700; 
+            color: #111; 
+            line-height: 1.3;
+        }
+        
+        /* Action Buttons */
+        .btn-group { 
+            margin-bottom: 20px; 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 10px; 
+        }
+        .btn { 
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px; 
+            text-decoration: none; 
+            border-radius: 6px; 
+            font-size: 0.75em; 
+            font-weight: 700; 
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            transition: all 0.2s ease;
+            background: #ffffff;
+            color: #444;
+            border: 1px solid #ccc;
+        }
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+            background: #f4f4f4;
+            border-color: #999;
+            color: #111;
+        }
+        
+        /* Tinted Party Badges */
+        .party-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px; 
+            font-size: 0.75em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 15px 0 10px 0;
+        }
+        .badge-rep { background: rgba(232, 27, 35, 0.1); color: #e81b23; }
+        .badge-dem { background: rgba(0, 174, 243, 0.1); color: #008cc4; }
+        .badge-non { background: #f0f0f0; color: #555; margin-bottom: 10px; }
+        
+        /* Clean Candidate Lists */
+        .candidate-list { 
+            list-style-type: none; 
+            padding: 0; 
+            margin: 0 0 10px 0; 
+        }
+        .candidate-list li { 
+            padding: 10px 12px; 
+            background: #fafafa;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            font-size: 1em;
+            color: #333;
+            border: 1px solid #f0f0f0;
+        }
+        .candidate-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            body { padding: 15px; }
+            .race-container { padding: 20px; }
+            .btn { font-size: 0.7em; padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-container">
+        <!-- SVG Magnifying Glass -->
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search for a race or candidate">
+    </div>
+
+    <div id="ballot-content">
+        
+        <!-- FEDERAL OFFICES -->
+        <h2 class="section-title">Federal Offices</h2>
+        
+        <div class="race-container">
+            <h3 class="race-title">U.S. Senator</h3>
+            <div class="party-badge badge-rep">Republican</div>
+            <ul class="candidate-list">
+                <li>Chris Gleason</li>
+                <li>Ashley Moody</li>
+                <li>Neelam Taneja Perry</li>
+                <li>Ernest "Ernie" Rivera</li>
+            </ul>
+            <div class="party-badge badge-dem">Democrat</div>
+            <ul class="candidate-list">
+                <li>Angie Nixon</li>
+                <li>Alex Vindman</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">Representative in Congress, District 21</h3>
+            <div class="btn-group">
+                <a href="https://experience.arcgis.com/experience/69a85aceed7847d295f78f1c44baff64#data_s=id%3AdataSource_8-bb04ec9ec0874340b248b67fa1bc09ac%3A21&zoom_to_selection=true" class="btn" target="_blank">Map of District</a>
+            </div>
+            <div class="party-badge badge-dem">Democrat</div>
+            <ul class="candidate-list">
+                <li>James T. Martin</li>
+                <li>Bernard Taylor</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">Representative in Congress, District 22</h3>
+            <div class="btn-group">
+                <a href="https://experience.arcgis.com/experience/69a85aceed7847d295f78f1c44baff64#data_s=id%3AdataSource_8-bb04ec9ec0874340b248b67fa1bc09ac%3A22&zoom_to_selection=true" class="btn" target="_blank">Map of District</a>
+                <a href="https://www.sun-sentinel.com/2026/07/10/for-u-s-house-district-22-keiser-and-dandiya-endorsement/" class="btn" target="_blank">Editorial Board Endorsement</a>
+            </div>
+            <div class="party-badge badge-rep">Republican</div>
+            <ul class="candidate-list">
+                <li>Casey Askar</li>
+                <li>David Burck</li>
+                <li>Michael Carbonara</li>
+                <li>Richard Evans</li>
+                <li>Terri Hasdorff</li>
+                <li>Belinda Keiser</li>
+                <li>Michael Thompson</li>
+            </ul>
+            <div class="party-badge badge-dem">Democrat</div>
+            <ul class="candidate-list">
+                <li>Pia Dandiya</li>
+                <li>Kaysia Earley</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">Representative in Congress, District 23</h3>
+            <div class="btn-group">
+                <a href="https://experience.arcgis.com/experience/69a85aceed7847d295f78f1c44baff64#data_s=id%3AdataSource_8-bb04ec9ec0874340b248b67fa1bc09ac%3A23&zoom_to_selection=true" class="btn" target="_blank">Map of District</a>
+            </div>
+            <div class="party-badge badge-rep">Republican</div>
+            <ul class="candidate-list">
+                <li>Deborah Adeimy</li>
+                <li>Paola Branda</li>
+            </ul>
+            <div class="party-badge badge-dem">Democrat</div>
+            <ul class="candidate-list">
+                <li>Victoria Doyle</li>
+                <li>Lois Frankel</li>
+                <li>Mark Piper</li>
+            </ul>
+        </div>
+
+        <!-- STATEWIDE OFFICES -->
+        <h2 class="section-title">Statewide Offices</h2>
+
+        <div class="race-container">
+            <h3 class="race-title">Governor and Lieutenant Governor</h3>
+            <div class="party-badge badge-rep">Republican</div>
+            <ul class="candidate-list">
+                <li>Jay Collins</li>
+                <li>Byron Donalds</li>
+                <li>James Fishback</li>
+                <li>Jim Holcomb</li>
+                <li>Arthur Joseph McCaffrey</li>
+                <li>Daniel Nokovich</li>
+                <li>Paul Renner</li>
+                <li>Rachel Rodriguez</li>
+                <li>James W. Shaw</li>
+                <li>Caneste Succe</li>
+                <li>Bobby Williams</li>
+            </ul>
+            <div class="party-badge badge-dem">Democrat</div>
+            <ul class="candidate-list">
+                <li>Evelyn Castillo-Bach</li>
+                <li>Thomas Eloy Fernandez</li>
+                <li>Dayna Marie Foster</li>
+                <li>David Jolly | Gwen Graham</li>
+                <li>Dotie Joseph</li>
+                <li>Stephann Norman</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">Chief Financial Officer</h3>
+            <div class="party-badge badge-rep">Republican</div>
+            <ul class="candidate-list">
+                <li>Frank William Collige</li>
+                <li>Blaise Ingoglia</li>
+            </ul>
+            <div class="party-badge badge-dem">Democrat</div>
+            <ul class="candidate-list">
+                <li>Earle Ford</li>
+                <li>Annette Taddeo</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">Commissioner of Agriculture</h3>
+            <div class="party-badge badge-rep">Republican</div>
+            <ul class="candidate-list">
+                <li>Wilton Simpson (i)</li>
+                <li>Matt Taylor</li>
+            </ul>
+            <div class="party-badge badge-dem">Democrat</div>
+            <ul class="candidate-list">
+                <li>Joey Mendoza Atkins</li>
+                <li>Donald A. "Don" Prichard</li>
+            </ul>
+        </div>
+
+        <!-- STATE LEGISLATURE -->
+        <h2 class="section-title">State Legislature</h2>
+
+        <div class="race-container">
+            <h3 class="race-title">State Senator, District 30</h3>
+            <div class="btn-group">
+                <a href="https://experience.arcgis.com/experience/77928f78b9944cf2a5a3f420038db95b#data_s=id%3AdataSource_4-4a739fa1ea8941c8bdceab2398d75793%3A30&zoom_to_selection=true" class="btn" target="_blank">Map of District</a>
+            </div>
+            <div class="party-badge badge-rep">Republican</div>
+            <ul class="candidate-list">
+                <li>Hector Rivera</li>
+                <li>Jerusa Zitta</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">State Representative, District 87</h3>
+            <div class="btn-group">
+                <a href="https://experience.arcgis.com/experience/8277d62e5b4d493bbd8761d6d756a0dd#data_s=id%3AdataSource_5-c382ad1c5cfa4d0783d2f296751a6945%3A87&zoom_to_selection=true" class="btn" target="_blank">Map of District</a>
+            </div>
+            <div class="party-badge badge-rep">Republican</div>
+            <ul class="candidate-list">
+                <li>Jon Maples</li>
+                <li>Jonathan Rubin</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">State Representative, District 100</h3>
+            <div class="btn-group">
+                <a href="https://experience.arcgis.com/experience/8277d62e5b4d493bbd8761d6d756a0dd#data_s=id%3AdataSource_5-c382ad1c5cfa4d0783d2f296751a6945%3A100&zoom_to_selection=true" class="btn" target="_blank">Map of District</a>
+                <a href="https://www.sun-sentinel.com/2026/07/20/for-gop-voters-in-house-100-doc-stelnicki-endorsement/" class="btn" target="_blank">Editorial Board Endorsement</a>
+            </div>
+            <div class="party-badge badge-rep">Republican</div>
+            <ul class="candidate-list">
+                <li>Yoni Anijar</li>
+                <li>Raul Gallon</li>
+                <li>Eric "Doc" Stelnicki</li>
+                <li>Chris Vincent</li>
+            </ul>
+        </div>
+
+        <!-- PALM BEACH COUNTY RACES -->
+        <h2 class="section-title">Palm Beach County Races</h2>
+
+        <div class="race-container">
+            <h3 class="race-title">Board of County Commissioners, District 2 <span style="font-size: 0.7em; font-weight: normal; color: #666;">(open to all voters)</span></h3>
+            <div class="party-badge badge-dem">Democrat</div>
+            <ul class="candidate-list">
+                <li>Teresa M. Johnson</li>
+                <li>Erica Whitfield</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">Board of County Commissioners, District 6</h3>
+            <div class="party-badge badge-rep">Republican</div>
+            <ul class="candidate-list">
+                <li>Elizabeth Accomando</li>
+                <li>Sara Baxter (i)</li>
+            </ul>
+            <div class="party-badge badge-dem">Democrat</div>
+            <ul class="candidate-list">
+                <li>Mario F. Guzman</li>
+                <li>Rudolph "Rudy" Tinker</li>
+                <li>Katherine Waldron</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">Port of Palm Beach, Group 4 <span style="font-size: 0.7em; font-weight: normal; color: #666;">(open to all voters)</span></h3>
+            <div class="party-badge badge-dem">Democrat</div>
+            <ul class="candidate-list">
+                <li>Blair J. Ciklin (i)</li>
+                <li>Serge W. D'Haiti</li>
+                <li>Brian Lamb</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">Port of Palm Beach, Group 5</h3>
+            <div class="party-badge badge-dem">Democrat</div>
+            <ul class="candidate-list">
+                <li>Taniel "T.K." Koushakjian</li>
+                <li>Deandre Poole (i)</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">Greater Boca Raton Beach and Park District, Seat 2</h3>
+            <div class="party-badge badge-non">Non-Partisan</div>
+            <ul class="candidate-list">
+                <li>Albert John Cacace</li>
+                <li>Robert "Bob" Rollins Jr. (i)</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">Jupiter Inlet District, Seat 4</h3>
+            <div class="party-badge badge-non">Non-Partisan</div>
+            <ul class="candidate-list">
+                <li>Edwin Kawecki</li>
+                <li>Gail P. Whipple (i)</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">Indian Trail Improvement District, Seat 3</h3>
+            <div class="party-badge badge-non">Non-Partisan</div>
+            <ul class="candidate-list">
+                <li>Jack Lloyd Bell II</li>
+                <li>Patricia "Patty" Farrell (i)</li>
+                <li>Carol Jacobs</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">County Court Judge, Group 12</h3>
+            <div class="party-badge badge-non">Non-Partisan</div>
+            <ul class="candidate-list">
+                <li>Jacob Noble</li>
+                <li>Schnelle Tonge</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">School Board, District 4</h3>
+            <div class="party-badge badge-non">Non-Partisan</div>
+            <ul class="candidate-list">
+                <li>Tiffany Bryant</li>
+                <li>Anthony Hamlet</li>
+                <li>Christina L. Romelus</li>
+                <li>Daniel Zapata</li>
+            </ul>
+        </div>
+
+        <div class="race-container">
+            <h3 class="race-title">School Board, District 6</h3>
+            <div class="party-badge badge-non">Non-Partisan</div>
+            <ul class="candidate-list">
+                <li>John T. McGovern</li>
+                <li>Widline Pierre</li>
+                <li>Wanda Rosario-Schoenfeld</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Search Filtering Script -->
+    <script>
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            let filter = this.value.toUpperCase();
+            let ballotContent = document.getElementById('ballot-content');
+            let children = ballotContent.children;
+            
+            let currentSectionTitle = null;
+            let visibleRacesInSection = 0;
+
+            for (let i = 0; i < children.length; i++) {
+                let child = children[i];
+                
+                if (child.classList.contains('section-title')) {
+                    if (currentSectionTitle !== null) {
+                        currentSectionTitle.style.display = (visibleRacesInSection > 0) ? "" : "none";
+                    }
+                    currentSectionTitle = child;
+                    visibleRacesInSection = 0; 
+                } 
+                else if (child.classList.contains('race-container')) {
+                    let text = child.innerText.toUpperCase();
+                    if (text.indexOf(filter) > -1) {
+                        child.style.display = "";
+                        visibleRacesInSection++;
+                    } else {
+                        child.style.display = "none";
+                    }
+                }
+            }
+            
+            if (currentSectionTitle !== null) {
+                currentSectionTitle.style.display = (visibleRacesInSection > 0) ? "" : "none";
+            }
+        });
+    </script>
+</body>
+</html>
