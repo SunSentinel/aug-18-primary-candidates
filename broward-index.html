@@ -8,29 +8,40 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Base & Background */
-        body { 
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+        /* Base & Background - Frame Dimensions */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 700px;
+            overflow-x: hidden;
+            overflow-y: auto; /* Enables internal scrolling within the 700px height */
             background-color: #f4f6f8; 
-            padding: 20px; 
-            max-width: 800px; 
-            margin: 0 auto; 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
             color: #1a1a1a; 
             line-height: 1.5;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
         }
         
         /* Elevated Search Bar with Icon */
         .search-container { 
             position: sticky; 
-            top: 10px; 
+            top: 0; 
             z-index: 100; 
             margin-bottom: 30px;
-            position: relative;
+            padding-top: 10px;
+            background-color: #f4f6f8; /* Matches body background during sticky scroll */
         }
         .search-icon {
             position: absolute;
             left: 16px;
-            top: 50%;
+            top: calc(50% + 5px);
             transform: translateY(-50%);
             width: 20px;
             height: 20px;
@@ -151,7 +162,7 @@
 
         /* Mobile Adjustments */
         @media (max-width: 600px) {
-            body { padding: 15px; }
+            .container { padding: 15px; }
             .race-container { padding: 20px; }
             .btn { font-size: 0.7em; padding: 6px 10px; }
         }
@@ -159,6 +170,7 @@
 </head>
 <body>
 
+<div class="container">
     <div class="search-container">
         <!-- SVG Magnifying Glass -->
         <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -386,8 +398,8 @@
             </ul>
             <div class="party-badge badge-dem">Democrat</div>
             <ul class="candidate-list">
-                <li>Mery Lopez-Palma</li>
-                <li>Jason Paul Smith</li>
+                <li>Jayden D'Onofrio</li>
+                <li>Michael "Mike" Friend</li>
             </ul>
         </div>
 
@@ -497,6 +509,7 @@
         </div>
 
     </div>
+</div>
 
     <!-- Search Filtering Script -->
     <script>
